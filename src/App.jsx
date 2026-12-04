@@ -51,9 +51,13 @@ export function App() {
   const { modality, maxAllowedGuests } = invitationContext;
   const isVirtual = modality === 'virtual';
   const isCeremonyOnly = modality === 'ceremony';
-  const activeRsvpDeadlineLabel = isCeremonyOnly
+  const baseRsvpDeadlineLabel = isCeremonyOnly
     ? weddingData.ceremonyOnlyConfig.rsvpDeadlineLabel
     : weddingData.eventDate.rsvpDeadlineLabel;
+  const activeRsvpDeadlineLabel =
+    maxAllowedGuests === 1
+      ? weddingData.eventDate.singleGuestRsvpDeadlineLabel
+      : baseRsvpDeadlineLabel;
   const [countdown, setCountdown] = useState(() =>
     calculateCountdown(weddingData.eventDate.isoTargetDate, new Date())
   );
