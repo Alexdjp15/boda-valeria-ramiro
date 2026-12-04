@@ -55,7 +55,7 @@ export function App() {
     ? weddingData.ceremonyOnlyConfig.rsvpDeadlineLabel
     : weddingData.eventDate.rsvpDeadlineLabel;
   const activeRsvpDeadlineLabel =
-    maxAllowedGuests === 1
+    maxAllowedGuests <= 2
       ? weddingData.eventDate.singleGuestRsvpDeadlineLabel
       : baseRsvpDeadlineLabel;
   const [countdown, setCountdown] = useState(() =>
