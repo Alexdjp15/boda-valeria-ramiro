@@ -11,8 +11,8 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   * `RsvpRestaurantModal` renderiza barra interactiva con botones táctiles `[ 1 ] [ 2 ] ...` bajo *"Total de personas que asistirán"*, resaltando selección en `#9E7B3B`.
   * Si el invitado marca *"No podré asistir"*, la barra se oculta y envía `0` asistentes; si vuelve a *"Sí, asistiré"*, reaparece restablecida en `1`.
 - **Modalidades por URL y verificación móvil (`375x812 px` en Chrome DevTools)**:
-  * Presencial completa (`/`, `/boda-1..4`): Salón + Punta Brava, Cronograma, Vestimenta y RSVP con 1 a 4 cupos táctiles (`guestType: 'Presencial'`); tarjetas de 1-2 cupos confirman hasta `6 de Noviembre de 2026` y las de 3-4 cupos hasta `16 de Noviembre de 2026`.
-  * Solo Salón (`/salon-1..3`): Salón del Reino con 1 a 3 cupos táctiles (`guestType: 'Salón del Reino'`), ocultando recepción, cronograma y vestimenta; 1-2 cupos confirman hasta `6 de Noviembre de 2026` y 3 cupos hasta `16 de Noviembre de 2026`.
+  * Presencial completa (`/`, `/boda-1..4`): Salón + Punta Brava, Cronograma, Vestimenta y RSVP con 1 a 4 cupos táctiles (`guestType: 'Presencial'`); tarjetas de 1-2 cupos confirman hasta `6 de Diciembre de 2026` y las de 3-4 cupos hasta `16 de Noviembre de 2026`.
+  * Solo Salón (`/salon-1..3`): Salón del Reino con 1 a 3 cupos táctiles (`guestType: 'Salón del Reino'`), ocultando recepción, cronograma y vestimenta; 1-2 cupos confirman hasta `6 de Diciembre de 2026` y 3 cupos hasta `16 de Noviembre de 2026`.
   * Virtual Zoom (`/?tipo=virtual` | `?mode=zoom`): subtítulo *"Transmisión en vivo desde Zoom"*, tarjeta Zoom sin horario repetido `4:30 - 6:15`, sin vestimenta ni sección RSVP físico.
   * Cero (`0`) errores en consola y ancho móvil exacto (`scrollWidth === 375`).
 
