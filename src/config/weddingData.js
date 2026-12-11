@@ -80,7 +80,7 @@ export const weddingData = {
     whatsappPhoneDisplay: '313 673 0779',
     whatsappUrl: 'https://wa.me/573136730779',
     googleAppsScriptWebhookUrl:
-      'https://script.google.com/macros/s/AKfycbyHDWyain6FqF2kV9lbXXhkw_8FSqAAGTb_MbJlya4ZfC-mQRcEayimYHJUeH_rRLxP/exec'
+      'https://script.google.com/macros/s/AKfycbw5dj6rJju3mwctXi-gxzN7G1IuRCmhXCFYkW9Hp7W1qGAVqvExV6QxJCBDDN2HCClE/exec'
   },
   zoomConfig: {
     title: 'Consejos Bíblicos Matrimoniales',
