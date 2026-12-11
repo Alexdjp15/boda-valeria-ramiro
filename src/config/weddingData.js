@@ -139,5 +139,9 @@ export const weddingData = {
     keepsakeCoverTitle: 'Libro de Firmas y Deseos',
     keepsakeCoverSubtitle: 'Dedicatorias de nuestros invitados por Zoom',
     keepsakeEmptyMessage: 'Aún no hay dedicatorias registradas en el libro de mensajes.'
+  },
+  photoUpload: {
+    webhookUrl: 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT',
+    maxBatchSize: 5
   }
 };

@@ -24,7 +24,9 @@ import { EnvelopeIntroOverlay } from './components/EnvelopeIntroOverlay.jsx';
 import { RsvpRestaurantModal } from './components/RsvpRestaurantModal.jsx';
 import { ZoomGuestbookPage } from './components/ZoomGuestbookPage.jsx';
 import { ZoomKeepsakeBookPage } from './components/ZoomKeepsakeBookPage.jsx';
+import { PhotoUploadView } from './components/PhotoUploadView.jsx';
 import { resolveSpecialPageRoute } from './logic/guestbookLogic.js';
+import { isPhotoUploadRoute } from './logic/photoLogic.js';
 
 const SCHEDULE_ICONS = {
   Heart,
@@ -48,9 +50,13 @@ function legacyCopyText(text) {
 }
 
 export function App() {
-  const specialRoute = resolveSpecialPageRoute(
-    typeof window !== 'undefined' ? window.location : null
-  );
+  const currentLocation = typeof window !== 'undefined' ? window.location : null;
+
+  if (isPhotoUploadRoute(currentLocation)) {
+    return <PhotoUploadView />;
+  }
+
+  const specialRoute = resolveSpecialPageRoute(currentLocation);
 
   if (specialRoute === 'guestbook') {
     return <ZoomGuestbookPage />;
