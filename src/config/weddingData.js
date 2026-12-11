@@ -141,8 +141,10 @@ export const weddingData = {
     keepsakeEmptyMessage: 'Aún no hay dedicatorias registradas en el libro de mensajes.'
   },
   photoUpload: {
-    webhookUrl: 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT',
-    driveVideoFolderUrl: 'PEGA_AQUI_EL_ENLACE_DE_TU_CARPETA_DE_DRIVE',
+    webhookUrl:
+      'https://script.google.com/macros/s/AKfycby2_41PVOfjvBfnvc-sCoNpP9dDoWvBhBsJn-1pIOHNzfl4Jl_rURCr2PO60Ui50j1Z/exec',
+    driveVideoFolderUrl:
+      'https://drive.google.com/drive/folders/1TX8PBP3dnX_l-EanC87jVaTZ5k3ctsKb?usp=sharing',
     maxBatchSize: 5
   }
 };
