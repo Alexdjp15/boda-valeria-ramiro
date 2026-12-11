@@ -85,7 +85,7 @@ export function ZoomKeepsakeBookPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:py-12 print:max-w-none print:p-0">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:py-12 print:max-w-none print:p-[14mm]">
         {loadError && (
           <div
             role="alert"
@@ -97,7 +97,7 @@ export function ZoomKeepsakeBookPage() {
         )}
 
         {/* Booklet Cover Page */}
-        <section className="keepsake-cover-page relative overflow-hidden rounded-3xl border-2 border-[#D4B982] bg-[#FAF7F2] px-6 py-14 sm:px-12 sm:py-20 text-center shadow-lg print:rounded-none print:shadow-none print:min-h-[92vh] print:flex print:flex-col print:justify-center">
+        <section className="keepsake-cover-page relative overflow-hidden rounded-3xl border-2 border-[#D4B982] bg-[#FAF7F2] px-6 py-14 sm:px-12 sm:py-20 text-center shadow-lg print:rounded-none print:shadow-none print:min-h-[calc(100vh-28mm)] print:flex print:flex-col print:justify-center">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-15 bg-cover bg-center"
@@ -132,7 +132,7 @@ export function ZoomKeepsakeBookPage() {
         </section>
 
         {/* Entries Section */}
-        <section className="mt-8 print:mt-6 space-y-5">
+        <section className="mt-8 print:mt-0 print:pt-[14mm] space-y-5">
           {isLoading ? (
             <div className="print:hidden rounded-2xl border border-[#D4B982]/60 bg-[#FAF7F2] p-10 text-center font-serif text-lg text-[#6D5D4B]">
               Cargando dedicatorias...

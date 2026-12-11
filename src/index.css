@@ -50,7 +50,7 @@ dialog::backdrop {
 /* Keepsake Booklet PDF Print Layout */
 @page {
   size: letter portrait;
-  margin: 14mm;
+  margin: 0;
 }
 
 @media print {
