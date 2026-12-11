@@ -113,5 +113,31 @@ export const weddingData = {
     scheduleItems: [
       { id: 'ceremony', time: '05:00 PM', title: 'Consejos Bíblicos', iconName: 'Heart' }
     ]
+  },
+  guestbookConfig: {
+    publicRoute: '/mensajes',
+    keepsakeRoute: '/recuerdos-zoom',
+    sheetTabName: 'MensajesZoom',
+    maxNameLength: 80,
+    maxMessageLength: 500,
+    formEyebrow: 'INVITADOS POR ZOOM',
+    formTitle: 'Deja un Mensaje para los Novios',
+    formSubtitle:
+      'Aunque nos acompañes a la distancia, tus palabras serán parte de nuestro libro de recuerdos.',
+    nameLabel: 'Tu nombre completo',
+    namePlaceholder: 'Ej. María Fernanda Gómez',
+    messageLabel: 'Tu mensaje o dedicatoria',
+    messagePlaceholder: 'Escribe aquí tus buenos deseos para Valeria y Ramiro...',
+    submitButtonLabel: 'Enviar Dedicatoria',
+    submittingLabel: 'Guardando tu mensaje...',
+    successTitle: '¡Gracias por tu hermoso mensaje!',
+    successSubtitle:
+      'Tu dedicatoria ya quedó guardada en el libro de recuerdos de Valeria y Ramiro.',
+    sendAnotherLabel: 'Enviar otro mensaje',
+    networkErrorMessage:
+      'No pudimos guardar tu mensaje en este momento. Tu texto sigue aquí, intenta nuevamente.',
+    keepsakeCoverTitle: 'Libro de Firmas y Deseos',
+    keepsakeCoverSubtitle: 'Dedicatorias de nuestros invitados por Zoom',
+    keepsakeEmptyMessage: 'Aún no hay dedicatorias registradas en el libro de mensajes.'
   }
 };

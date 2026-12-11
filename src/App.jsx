@@ -22,6 +22,9 @@ import {
 } from './logic/weddingLogic.js';
 import { EnvelopeIntroOverlay } from './components/EnvelopeIntroOverlay.jsx';
 import { RsvpRestaurantModal } from './components/RsvpRestaurantModal.jsx';
+import { ZoomGuestbookPage } from './components/ZoomGuestbookPage.jsx';
+import { ZoomKeepsakeBookPage } from './components/ZoomKeepsakeBookPage.jsx';
+import { resolveSpecialPageRoute } from './logic/guestbookLogic.js';
 
 const SCHEDULE_ICONS = {
   Heart,
@@ -45,6 +48,18 @@ function legacyCopyText(text) {
 }
 
 export function App() {
+  const specialRoute = resolveSpecialPageRoute(
+    typeof window !== 'undefined' ? window.location : null
+  );
+
+  if (specialRoute === 'guestbook') {
+    return <ZoomGuestbookPage />;
+  }
+
+  if (specialRoute === 'keepsake') {
+    return <ZoomKeepsakeBookPage />;
+  }
+
   const invitationContext = resolveInvitationContext(
     typeof window !== 'undefined' ? window.location : null
   );

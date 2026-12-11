@@ -46,3 +46,28 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+/* Keepsake Booklet PDF Print Layout */
+@page {
+  size: letter portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .keepsake-cover-page {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .keepsake-entry-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
