@@ -142,6 +142,7 @@ export const weddingData = {
   },
   photoUpload: {
     webhookUrl: 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT',
+    driveVideoFolderUrl: 'PEGA_AQUI_EL_ENLACE_DE_TU_CARPETA_DE_DRIVE',
     maxBatchSize: 5
   }
 };

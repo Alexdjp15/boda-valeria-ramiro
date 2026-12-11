@@ -1,5 +1,13 @@
 import React, { useState, useRef } from 'react';
-import { Camera, ImagePlus, CheckCircle2, AlertCircle, Loader2, Heart } from 'lucide-react';
+import {
+  Camera,
+  ImagePlus,
+  Video,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  Heart
+} from 'lucide-react';
 import { weddingData } from '../config/weddingData.js';
 import {
   parseTableNumber,
@@ -161,7 +169,11 @@ export function PhotoUploadView() {
           </h1>
 
           <p className="font-sans text-sm text-[#6D5D4B] mt-2 leading-relaxed">
-            Toma una foto en este instante o sube hasta {photoUpload?.maxBatchSize || 5} recuerdos desde tu galería.
+            Toma una foto al instante o elige{' '}
+            <strong className="font-semibold text-[#3B3228]">
+              hasta {photoUpload?.maxBatchSize || 5} fotos al tiempo
+            </strong>{' '}
+            desde tu galería (puedes repetir las veces que quieras).
           </p>
         </header>
 
@@ -221,8 +233,33 @@ export function PhotoUploadView() {
               className="w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-[#9E7B3B] bg-white hover:bg-[#F4EFE6] disabled:opacity-60 disabled:cursor-not-allowed text-[#9E7B3B] font-sans text-xs font-semibold uppercase tracking-[0.16em] py-4 px-6 transition-colors"
             >
               <ImagePlus className="w-4 h-4" />
-              <span>Subir de la Galería</span>
+              <span>Subir de la Galería (máx. {photoUpload?.maxBatchSize || 5})</span>
             </button>
+
+            <div className="pt-2 border-t border-[#E6D7B9] text-center">
+              <p className="font-sans text-xs text-[#6D5D4B] mb-2">
+                ¿Grabaste un video largo? Súbelo directo a nuestra carpeta de Drive:
+              </p>
+              <button
+                type="button"
+                disabled={isUploading}
+                onClick={() => {
+                  const driveUrl = photoUpload?.driveVideoFolderUrl || '';
+                  if (!driveUrl.startsWith('http')) {
+                    setErrorMessage(
+                      'Falta configurar el enlace de Google Drive en weddingData.photoUpload.driveVideoFolderUrl.'
+                    );
+                    return;
+                  }
+                  setErrorMessage('');
+                  window.open(driveUrl, '_blank', 'noopener,noreferrer');
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#D4B982] bg-[#F4EFE6] hover:bg-[#EAE0CE] disabled:opacity-60 text-[#3B3228] font-sans text-xs font-semibold uppercase tracking-[0.14em] py-3.5 px-6 transition-colors"
+              >
+                <Video className="w-4 h-4 text-[#9E7B3B]" />
+                <span>Subir Video a Drive</span>
+              </button>
+            </div>
           </div>
 
           {isUploading && (

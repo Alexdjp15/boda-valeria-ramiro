@@ -14,7 +14,8 @@ Los invitados presenciales de la boda desean compartir fotos espontáneas desde 
 ## Requisitos funcionales (criterios de aceptación en notación EARS)
 - **RF-1**: CUANDO un invitado abre `/fotos?mesa=X` o `?vista=fotos`, EL SISTEMA omite el sobre de invitación y muestra directamente la vista de subida de fotos con el encabezado *"Valeria & Ramiro"* y el badge *"Mesa {X} — Comparte tus recuerdos"*.
 - **RF-2**: SI el parámetro `mesa` no está presente, no es entero o está fuera del rango `1..8`, ENTONCES EL SISTEMA asigna `1` por defecto.
-- **RF-3**: CUANDO el invitado selecciona *"Tomar Foto"* o *"Subir de la Galería"*, EL SISTEMA permite capturar con la cámara o elegir hasta `5` imágenes simultáneamente.
+- **RF-3**: CUANDO el invitado selecciona *"Tomar Foto"* o *"Subir de la Galería"*, EL SISTEMA permite capturar con la cámara o elegir hasta `5` imágenes al tiempo desde la galería (pudiendo repetir el envío cuantas veces desee), e informa claramente este límite por lote.
+- **RF-7**: CUANDO el invitado desea subir un video largo, EL SISTEMA ofrece un botón dedicado *"Subir Video a Drive"* que abre la carpeta compartida de Google Drive configurada.
 - **RF-4**: CUANDO se procesa cada imagen antes del envío, EL SISTEMA la redimensiona a un máximo de `1600 px` en su lado mayor con calidad JPEG `0.82` y construye el payload con mesa, nombre opcional, tipo MIME, nombre de archivo y contenido base64.
 - **RF-5**: SI el usuario selecciona más de `5` fotos en un lote, ENTONCES EL SISTEMA limita el lote a las primeras `5` imágenes e informa claramente al invitado.
 - **RF-6**: CUANDO el envío finaliza o falla, EL SISTEMA muestra el progreso y el resultado por lote sin bloquear futuros envíos.

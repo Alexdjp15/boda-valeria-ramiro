@@ -8,8 +8,8 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   * `/recuerdos-zoom` (`ZoomKeepsakeBookPage.jsx`): vista privada tipo libro de firmas (portada + tarjetas) con exportación PDF nativa (`@media print` + `window.print()`) sin recorte caligráfico.
   * Script Apps Script documentado en `docs/google-apps-script-guestbook.md` (`doPost` con pestaña `MensajesZoom` + `doGet` JSON; pendiente que el usuario lo pegue y publique nueva versión en su Google Sheet).
 - **Spec 003 completada y verificada (`4/4` tareas)** (`specs/003-guest-photo-upload/spec.md`):
-  * `/fotos?mesa=1..8` / `?vista=fotos` (`PhotoUploadView.jsx`): omite el sobre y muestra cámara + galería (máx. 5 fotos, compresión `<canvas>` `1600px` JPEG `0.82`) con lógica pura en `src/logic/photoLogic.js`.
-  * `weddingData.photoUpload` configurado con placeholder `PEGA_AQUI_TU_URL_DE_APPS_SCRIPT` y `maxBatchSize: 5`.
+  * `/fotos?mesa=1..8` / `?vista=fotos` (`PhotoUploadView.jsx`): omite el sobre y muestra cámara + galería (hasta 5 fotos al tiempo, compresión `<canvas>` `1600px` JPEG `0.82`) + botón **"Subir Video a Drive"** (`driveVideoFolderUrl`), con lógica pura en `src/logic/photoLogic.js`.
+  * `weddingData.photoUpload` configurado con `webhookUrl`, `driveVideoFolderUrl` y `maxBatchSize: 5`.
 - **Tests unitarios (`node --test`)**: `35/35` pruebas en verde (`0` fallos).
 - **Build de producción (`npm run build`)**: Compilación limpia (`0` errores).
 - **Build de producción (`npm run build`)**: Compilación limpia con Vite v5.4.21 (`0` errores).
