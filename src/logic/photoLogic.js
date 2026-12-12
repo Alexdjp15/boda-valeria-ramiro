@@ -202,3 +202,31 @@ export function buildUploadPayload({
     createdAt: formatBogotaTimestamp(currentDate)
   };
 }
+
+/**
+ * Resolves the Google Drive folder URL for a given table (1..8),
+ * falling back to the root Drive folder URL if a table-specific URL is missing.
+ * @param {number} tableNumber
+ * @param {{ driveVideoFolderUrl?: string, tableDriveUrls?: Record<number, string> }|null|undefined} photoUploadConfig
+ * @returns {string}
+ */
+export function resolveTableDriveUrl(tableNumber, photoUploadConfig) {
+  if (!photoUploadConfig || typeof photoUploadConfig !== 'object') {
+    return '#';
+  }
+
+  const safeTable =
+    Number.isInteger(tableNumber) &&
+    tableNumber >= MIN_TABLE_NUMBER &&
+    tableNumber <= MAX_TABLE_NUMBER
+      ? tableNumber
+      : MIN_TABLE_NUMBER;
+
+  const tableUrl = photoUploadConfig.tableDriveUrls?.[safeTable];
+  if (typeof tableUrl === 'string' && tableUrl.startsWith('http')) {
+    return tableUrl;
+  }
+
+  const fallbackUrl = photoUploadConfig.driveVideoFolderUrl;
+  return typeof fallbackUrl === 'string' && fallbackUrl.startsWith('http') ? fallbackUrl : '#';
+}

@@ -145,6 +145,16 @@ export const weddingData = {
       'https://script.google.com/macros/s/AKfycby2_41PVOfjvBfnvc-sCoNpP9dDoWvBhBsJn-1pIOHNzfl4Jl_rURCr2PO60Ui50j1Z/exec',
     driveVideoFolderUrl:
       'https://drive.google.com/drive/folders/1TX8PBP3dnX_l-EanC87jVaTZ5k3ctsKb?usp=sharing',
+    tableDriveUrls: {
+      1: 'https://drive.google.com/drive/folders/1wYNoZosAiMXNqkwd5x2VkCBbYCDY0rR8?usp=sharing',
+      2: 'https://drive.google.com/drive/folders/1BUyFbm7H-zJ7R2TgZsFA9uII5XVf4tEH?usp=sharing',
+      3: 'https://drive.google.com/drive/folders/19C_xzQ7CYAa7emnqDZ53d3HJ6o4zbgbU?usp=sharing',
+      4: 'https://drive.google.com/drive/folders/1gFxIJAFBKn4X1lRlMg5hmBuqd7vjDcFJ?usp=sharing',
+      5: 'https://drive.google.com/drive/folders/1SlEIro0gUTOl_lKe2c8Ss0RzH3sbM-lm?usp=sharing',
+      6: 'https://drive.google.com/drive/folders/1Mcec2EN7lE-9GW-Pi8lFGcFoLSYumXXr?usp=sharing',
+      7: 'https://drive.google.com/drive/folders/1gITqYSDlcqmPxfxRRWLRoWef0rFcnTSL?usp=sharing',
+      8: 'https://drive.google.com/drive/folders/1Mt9jTy6DG6HZLRQ2x5zpHJ3i_2PNEwDr?usp=sharing'
+    },
     maxBatchSize: 5
   }
 };

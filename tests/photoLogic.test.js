@@ -5,7 +5,8 @@ import {
   parseTableNumber,
   calculateResizedDimensions,
   limitPhotoBatch,
-  buildUploadPayload
+  buildUploadPayload,
+  resolveTableDriveUrl
 } from '../src/logic/photoLogic.js';
 
 test('RF-1: isPhotoUploadRoute detects /fotos, #/fotos and ?vista=fotos', () => {
@@ -70,4 +71,32 @@ test('RF-4: buildUploadPayload builds clean Apps Script payload stripping data U
   assert.equal(payload.mimeType, 'image/jpeg');
   assert.equal(payload.base64Data, '/9j/4AAQSkZJRg==');
   assert.equal(payload.createdAt, '2026-12-11 18:30:00');
+});
+
+test('RF-7: resolveTableDriveUrl returns table-specific Drive folder URL or falls back to root Drive folder', () => {
+  const config = {
+    driveVideoFolderUrl: 'https://drive.google.com/drive/folders/ROOT_FOLDER?usp=sharing',
+    tableDriveUrls: {
+      1: 'https://drive.google.com/drive/folders/MESA_1?usp=sharing',
+      6: 'https://drive.google.com/drive/folders/MESA_6?usp=sharing'
+    }
+  };
+
+  assert.equal(
+    resolveTableDriveUrl(1, config),
+    'https://drive.google.com/drive/folders/MESA_1?usp=sharing'
+  );
+  assert.equal(
+    resolveTableDriveUrl(6, config),
+    'https://drive.google.com/drive/folders/MESA_6?usp=sharing'
+  );
+  assert.equal(
+    resolveTableDriveUrl(3, config),
+    'https://drive.google.com/drive/folders/ROOT_FOLDER?usp=sharing'
+  );
+  assert.equal(
+    resolveTableDriveUrl(99, config),
+    'https://drive.google.com/drive/folders/MESA_1?usp=sharing'
+  );
+  assert.equal(resolveTableDriveUrl(1, null), '#');
 });

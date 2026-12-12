@@ -1,18 +1,18 @@
 import React from 'react';
 import { Camera, Heart } from 'lucide-react';
 import { weddingData } from '../config/weddingData.js';
-import { parseTableNumber } from '../logic/photoLogic.js';
+import { parseTableNumber, resolveTableDriveUrl } from '../logic/photoLogic.js';
 
 /**
  * QR Table Photo & Video Upload View (/fotos?mesa=X or ?vista=fotos).
- * Skips the invitation envelope and links guests directly to the shared Google Drive folder.
+ * Skips the invitation envelope and links guests directly to their table's Google Drive folder.
  */
 export function PhotoUploadView() {
   const { couple, assets, photoUpload } = weddingData;
   const tableNumber = parseTableNumber(
     typeof window !== 'undefined' ? window.location : null
   );
-  const driveUrl = photoUpload?.driveVideoFolderUrl || '#';
+  const driveUrl = resolveTableDriveUrl(tableNumber, photoUpload);
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden bg-[#FAF7F2] text-[#3B3228] flex flex-col items-center justify-center px-4 py-10 sm:py-14">
