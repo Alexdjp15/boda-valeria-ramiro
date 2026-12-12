@@ -121,11 +121,12 @@ export function PhotoUploadView() {
 
         const response = await fetch(webhookUrl, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
 
-        if (!response.ok) {
+        if (response.type !== 'opaque' && !response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
         uploadedCount += 1;
@@ -137,11 +138,14 @@ export function PhotoUploadView() {
       setStatusMessage(
         `¡Gracias! Se ${uploadedCount === 1 ? 'subió 1 foto' : `subieron ${uploadedCount} fotos`} desde la Mesa ${tableNumber}.${extraNotice}`
       );
-    } catch {
+    } catch (err) {
+      const isImageError = err instanceof Error && err.message.startsWith('No se pudo');
       setErrorMessage(
-        uploadedCount > 0
-          ? `Se subieron ${uploadedCount} de ${accepted.length} fotos, pero ocurrió un error de conexión con las restantes. Intenta nuevamente.`
-          : 'No se pudieron subir las fotos en este momento. Verifica tu conexión e intenta de nuevo.'
+        isImageError
+          ? `${err.message} Intenta con otra foto o súbela directo a Drive.`
+          : uploadedCount > 0
+            ? `Se subieron ${uploadedCount} de ${accepted.length} fotos, pero ocurrió un error de conexión con las restantes. Intenta nuevamente.`
+            : 'No se pudieron subir las fotos en este momento. Verifica tu conexión e intenta de nuevo.'
       );
     } finally {
       setIsUploading(false);
