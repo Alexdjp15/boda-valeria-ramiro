@@ -8,7 +8,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   * `/recuerdos-zoom` (`ZoomKeepsakeBookPage.jsx`): vista privada tipo libro de firmas (portada + tarjetas) con exportación PDF nativa (`@media print` + `window.print()`) sin recorte caligráfico.
   * Script Apps Script documentado en `docs/google-apps-script-guestbook.md` (`doPost` con pestaña `MensajesZoom` + `doGet` JSON; pendiente que el usuario lo pegue y publique nueva versión en su Google Sheet).
 - **Spec 003 completada y verificada (`4/4` tareas)** (`specs/003-guest-photo-upload/spec.md`):
-  * `/fotos?mesa=1..8` / `?vista=fotos` (`PhotoUploadView.jsx`): omite el sobre y muestra cámara + galería (hasta 5 fotos al tiempo, compresión `<canvas>` `1600px` JPEG `0.82`) + botón **"Subir Video a Drive"** (`driveVideoFolderUrl`), con lógica pura en `src/logic/photoLogic.js` y envío `POST` con `mode: 'no-cors'` hacia Apps Script (evita bloqueo CORS/redirect en Safari iOS).
+  * `/fotos?mesa=1..8` / `?vista=fotos` (`PhotoUploadView.jsx`): omite el sobre y enlaza directamente a la carpeta compartida de Google Drive (`driveVideoFolderUrl`) para subir fotos y videos sin pasar por Apps Script (evita fallos de implementación en vivo).
   * `weddingData.photoUpload` configurado con `webhookUrl`, `driveVideoFolderUrl` y `maxBatchSize: 5`.
 - **Tests unitarios (`node --test`)**: `35/35` pruebas en verde (`0` fallos).
 - **Build de producción (`npm run build`)**: Compilación limpia (`0` errores).
